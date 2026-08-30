@@ -151,7 +151,7 @@ def compile_ir(ir: dict, packet: dict, task_meta: dict) -> dict:
                                   "validation_passed": True, "unmapped_terms": [], "ambiguous_entities": [],
                                   "missing_critical_fields": [], "warnings": ir["warnings"], "model_name": None,
                                   "model_version": None, "extraction_timestamp": dt.datetime.now(dt.timezone.utc).isoformat()}}
-    schema = json.loads((ROOT / "poplar_salt_article_event.schema.v1.1.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "config" / "poplar_salt_article_event.schema.v1.1.json").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator(schema).validate(result)
     return result
 
