@@ -2,10 +2,24 @@
 
 Version: `1.1.0`
 
+For upstream text normalization, translation, or semantic preprocessing, this pipeline works well with external agent‑based LLM tools.
+We recommend using Codex, Claude, DeepSeek, or similar agent frameworks to:
+
+generate consistent English/Chinese translations of source articles,
+
+produce structured evidence packets before ingestion,
+
+assist with condition‑oriented schema alignment,
+
+reduce manual preprocessing workload.
+
+These tools are optional; the pipeline remains fully deterministic and schema‑validated regardless of the upstream agent used.
+
 This repository converts one source article at a time into one deterministic,
 schema-validated JSON knowledge graph. The current extraction scope is poplar salt
 and salinity research. The schemas remain condition-oriented and extensible rather
 than encoding salt as a permanent top-level field.
+
 
 ## Guarantees
 
