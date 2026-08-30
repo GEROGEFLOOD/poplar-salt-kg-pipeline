@@ -1,0 +1,5 @@
+Audit whether ONE curated article legitimately contains no eligible direct salt fact.
+Return exactly:
+{"verdict":"ACCEPT|REJECT","checked_task_id":"...","issues":[...],"reviewer_confidence":0.0}
+ACCEPT only when the complete supplied excerpt contains no primary salt-treatment experiment, no direct salt comparison, and no measured salt-related molecular, physiological, ion, growth, survival, or tolerance result. General background statements, known habitat tolerance, article aims, gene-family presence, cited prior work, and future-work claims do not count as eligible facts.
+REJECT if even one directly supported eligible salt fact is present. Do not require a non-empty facts array in this special audit. Return JSON only.

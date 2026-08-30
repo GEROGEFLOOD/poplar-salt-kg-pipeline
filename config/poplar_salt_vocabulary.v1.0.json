@@ -1,0 +1,526 @@
+{
+  "project": "Poplar Salt-Tolerance Evidence Event Corpus",
+  "vocabulary_version": "1.0.0",
+  "released": "2026-08-26",
+  "primary_species": {
+    "label": "Populus nigra",
+    "ontology": "NCBITaxon",
+    "id": "NCBITaxon:3691"
+  },
+  "design_principle": {
+    "raw_corpus_unit": "one article = one JSON object = one JSONL line",
+    "atomic_learning_unit": "one biological event",
+    "kg_projection": "subject_entity_id + predicate + object_entity_id + context + evidence",
+    "world_model_projection": "context/state + perturbation -> molecular/physiological/phenotypic outcome",
+    "rule": "LLM extracts and normalizes evidence; downstream KG/world models learn the relationships."
+  },
+  "ontology_sources": [
+    {
+      "namespace": "NCBITaxon",
+      "name": "NCBI Taxonomy",
+      "use_for": [
+        "species",
+        "host_species"
+      ]
+    },
+    {
+      "namespace": "GO",
+      "name": "Gene Ontology",
+      "use_for": [
+        "biological_process",
+        "molecular_function",
+        "cellular_component"
+      ]
+    },
+    {
+      "namespace": "RO",
+      "name": "Relations Ontology",
+      "use_for": [
+        "relations"
+      ]
+    },
+    {
+      "namespace": "PO",
+      "name": "Plant Ontology",
+      "use_for": [
+        "plant_structure",
+        "plant_development_stage"
+      ]
+    },
+    {
+      "namespace": "TO",
+      "name": "Plant Trait Ontology",
+      "use_for": [
+        "plant_trait"
+      ]
+    },
+    {
+      "namespace": "PECO",
+      "name": "Plant Experimental Conditions Ontology",
+      "use_for": [
+        "treatment",
+        "experimental_condition"
+      ]
+    },
+    {
+      "namespace": "PSO",
+      "name": "Plant Stress Ontology",
+      "use_for": [
+        "plant_stress"
+      ]
+    },
+    {
+      "namespace": "PATO",
+      "name": "Phenotype And Trait Ontology",
+      "use_for": [
+        "phenotypic_quality"
+      ]
+    },
+    {
+      "namespace": "ChEBI",
+      "name": "Chemical Entities of Biological Interest",
+      "use_for": [
+        "ions",
+        "hormones",
+        "metabolites",
+        "chemicals"
+      ]
+    },
+    {
+      "namespace": "ECO",
+      "name": "Evidence and Conclusion Ontology",
+      "use_for": [
+        "evidence_type"
+      ]
+    },
+    {
+      "namespace": "SO",
+      "name": "Sequence Ontology",
+      "use_for": [
+        "sequence_feature",
+        "variant",
+        "promoter",
+        "transcript"
+      ]
+    },
+    {
+      "namespace": "PROJECT",
+      "name": "Project-controlled vocabulary",
+      "use_for": [
+        "unmapped project relations/terms"
+      ]
+    }
+  ],
+  "verified_seed_terms": {
+    "species": [
+      {
+        "label": "Populus nigra",
+        "id": "NCBITaxon:3691"
+      },
+      {
+        "label": "Populus euphratica",
+        "id": "NCBITaxon:75702"
+      }
+    ],
+    "traits": [
+      {
+        "label": "salt tolerance",
+        "id": "TO:0006001"
+      },
+      {
+        "label": "salt sensitivity",
+        "id": "TO:0000429"
+      },
+      {
+        "label": "sodium content",
+        "id": "TO:0000608"
+      },
+      {
+        "label": "hydrogen peroxide content",
+        "id": "TO:0000605"
+      }
+    ],
+    "plant_structures_and_stages": [
+      {
+        "label": "root",
+        "id": "PO:0009005"
+      },
+      {
+        "label": "leaf",
+        "id": "PO:0025034"
+      },
+      {
+        "label": "root tip",
+        "id": "PO:0000025"
+      },
+      {
+        "label": "seedling development stage",
+        "id": "PO:0007131"
+      },
+      {
+        "label": "vascular system",
+        "id": "PO:0000034"
+      }
+    ],
+    "experimental_conditions": [
+      {
+        "label": "salt exposure",
+        "id": "PECO:0007185"
+      }
+    ],
+    "chemicals": [
+      {
+        "label": "sodium chloride",
+        "id": "CHEBI:26710"
+      },
+      {
+        "label": "sodium(1+)",
+        "id": "CHEBI:29101"
+      },
+      {
+        "label": "potassium(1+)",
+        "id": "CHEBI:29103"
+      },
+      {
+        "label": "hydrogen peroxide",
+        "id": "CHEBI:16240"
+      },
+      {
+        "label": "reactive oxygen species",
+        "id": "CHEBI:26523"
+      },
+      {
+        "label": "superoxide",
+        "id": "CHEBI:18421"
+      },
+      {
+        "label": "L-proline",
+        "id": "CHEBI:17203"
+      },
+      {
+        "label": "salt",
+        "id": "CHEBI:24866"
+      }
+    ]
+  },
+  "entity_types": [
+    "GENE",
+    "TRANSCRIPT",
+    "PROTEIN",
+    "TRANSCRIPTION_FACTOR",
+    "MIRNA",
+    "LNCRNA",
+    "VARIANT",
+    "QTL",
+    "SEQUENCE_FEATURE",
+    "METABOLITE",
+    "ION",
+    "HORMONE",
+    "CHEMICAL",
+    "BIOLOGICAL_PROCESS",
+    "MOLECULAR_FUNCTION",
+    "CELLULAR_COMPONENT",
+    "PATHWAY",
+    "TRAIT",
+    "PHENOTYPE",
+    "PLANT_STRUCTURE",
+    "DEVELOPMENT_STAGE",
+    "STRESS",
+    "TREATMENT",
+    "ENVIRONMENT_FACTOR",
+    "ASSAY",
+    "GENOTYPE"
+  ],
+  "relations": {
+    "REGULATES": {
+      "external_id": "RO:0002211",
+      "semantics": "subject regulates object"
+    },
+    "NEGATIVE_REGULATES": {
+      "external_id": "RO:0002212",
+      "semantics": "subject decreases rate or magnitude of object"
+    },
+    "POSITIVE_REGULATES": {
+      "external_id": "RO:0002213",
+      "semantics": "subject increases rate or magnitude of object"
+    },
+    "UPREGULATES_EXPRESSION": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "increases expression/abundance"
+    },
+    "DOWNREGULATES_EXPRESSION": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "decreases expression/abundance"
+    },
+    "INCREASES": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "increases measured object"
+    },
+    "DECREASES": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "decreases measured object"
+    },
+    "ASSOCIATED_WITH": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "non-causal association"
+    },
+    "RESPONDS_TO": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "state changes in response to subject/stressor"
+    },
+    "CONFERS_TOLERANCE": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "increases tolerance phenotype"
+    },
+    "REDUCES_TOLERANCE": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "reduces tolerance phenotype"
+    },
+    "INTERACTS_WITH": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "physical or functional interaction"
+    },
+    "BINDS_TO": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "direct binding evidence"
+    },
+    "LOCALIZED_IN": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "entity localizes in structure/component"
+    },
+    "PARTICIPATES_IN": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "entity participates in process/pathway"
+    },
+    "ENCODES": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "gene/transcript encodes product"
+    },
+    "ORTHOLOG_OF": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "orthology; never merge IDs across species"
+    },
+    "HOMOLOG_OF": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "homology; never merge IDs across species"
+    },
+    "AFFECTS": {
+      "external_id": null,
+      "namespace": "PROJECT",
+      "semantics": "effect reported but relation unresolved"
+    }
+  },
+  "event_types": [
+    "STRESS_RESPONSE",
+    "GENE_EXPRESSION",
+    "GENE_REGULATION",
+    "GENE_PHENOTYPE",
+    "GENE_TRAIT",
+    "GENE_ION_HOMEOSTASIS",
+    "GENE_METABOLITE",
+    "GENE_PROCESS",
+    "PROTEIN_INTERACTION",
+    "DNA_BINDING",
+    "LOCALIZATION",
+    "HORMONE_RESPONSE",
+    "PHYSIOLOGICAL_RESPONSE",
+    "METABOLIC_RESPONSE",
+    "GENETIC_ASSOCIATION",
+    "QTL_TRAIT",
+    "VARIANT_TRAIT",
+    "CROSS_SPECIES_FUNCTIONAL_EVIDENCE"
+  ],
+  "perturbation_types": [
+    "NONE",
+    "SALT_TREATMENT",
+    "CHEMICAL_TREATMENT",
+    "HORMONE_TREATMENT",
+    "OVEREXPRESSION",
+    "KNOCKOUT",
+    "KNOCKDOWN",
+    "GENE_SILENCING",
+    "RNAI",
+    "CRISPR_KNOCKOUT",
+    "CRISPR_ACTIVATION",
+    "CRISPR_INTERFERENCE",
+    "MUTATION",
+    "COMPLEMENTATION",
+    "TRANSGENE",
+    "HETEROLOGOUS_EXPRESSION"
+  ],
+  "causal_status": [
+    "OBSERVATIONAL",
+    "INTERVENTIONAL",
+    "MECHANISTIC",
+    "COMPUTATIONAL_INFERENCE",
+    "AUTHOR_INFERENCE",
+    "SECONDARY_REVIEW_EVIDENCE"
+  ],
+  "directness": [
+    "DIRECT",
+    "INDIRECT",
+    "UNRESOLVED"
+  ],
+  "outcome_directions": [
+    "INCREASED",
+    "DECREASED",
+    "UNCHANGED",
+    "PRESENT",
+    "ABSENT",
+    "BIDIRECTIONAL",
+    "UNKNOWN"
+  ],
+  "mapping_status": [
+    "EXACT",
+    "BROAD",
+    "NARROW",
+    "RELATED",
+    "UNMAPPED",
+    "AMBIGUOUS"
+  ],
+  "evidence_categories": [
+    "GENETIC_PERTURBATION",
+    "EXPRESSION",
+    "PHYSIOLOGICAL",
+    "BIOCHEMICAL",
+    "PHYSICAL_INTERACTION",
+    "DNA_BINDING",
+    "LOCALIZATION",
+    "OMICS",
+    "GENETIC_ASSOCIATION",
+    "QTL_MAPPING",
+    "COMPUTATIONAL",
+    "AUTHOR_STATEMENT",
+    "SECONDARY_REVIEW"
+  ],
+  "evidence_strength": [
+    "VERY_HIGH",
+    "HIGH",
+    "MODERATE",
+    "LOW",
+    "UNRATED"
+  ],
+  "assay_types": [
+    "RNA_SEQ",
+    "QRT_PCR",
+    "MICROARRAY",
+    "PROTEOMICS",
+    "METABOLOMICS",
+    "WESTERN_BLOT",
+    "REPORTER_ASSAY",
+    "YEAST_ONE_HYBRID",
+    "YEAST_TWO_HYBRID",
+    "CHIP_QPCR",
+    "CHIP_SEQ",
+    "EMSA",
+    "CO_IP",
+    "PULL_DOWN",
+    "BIFC",
+    "LUCIFERASE",
+    "ION_QUANTIFICATION",
+    "ICP_MS",
+    "FLAME_PHOTOMETRY",
+    "ROS_ASSAY",
+    "ENZYME_ACTIVITY",
+    "PHOTOSYNTHESIS",
+    "SURVIVAL_ASSAY",
+    "BIOMASS",
+    "ROOT_PHENOTYPING",
+    "GWAS",
+    "QTL_MAPPING",
+    "OTHER"
+  ],
+  "priority_salt_variables": [
+    "salt tolerance",
+    "survival rate",
+    "root length",
+    "shoot length",
+    "fresh weight",
+    "dry weight",
+    "biomass",
+    "Na+ content",
+    "K+ content",
+    "Na+/K+ ratio",
+    "Na+ flux",
+    "K+ flux",
+    "H2O2",
+    "ROS",
+    "superoxide",
+    "MDA",
+    "electrolyte leakage",
+    "proline",
+    "chlorophyll",
+    "photosynthetic rate",
+    "stomatal conductance",
+    "SOD activity",
+    "POD activity",
+    "CAT activity",
+    "APX activity",
+    "ABA level",
+    "osmotic potential",
+    "relative water content"
+  ],
+  "units": {
+    "concentration": [
+      "mM",
+      "uM",
+      "M",
+      "mg/L",
+      "g/L"
+    ],
+    "time": [
+      "s",
+      "min",
+      "h",
+      "day"
+    ],
+    "length": [
+      "mm",
+      "cm",
+      "m"
+    ],
+    "mass": [
+      "mg",
+      "g",
+      "kg"
+    ],
+    "temperature": [
+      "degC"
+    ],
+    "percentage": [
+      "%"
+    ],
+    "expression": [
+      "fold_change",
+      "log2_fold_change",
+      "TPM",
+      "FPKM",
+      "RPKM",
+      "CPM"
+    ]
+  },
+  "non_negotiable_rules": [
+    "Never invent ontology IDs.",
+    "Never convert correlation/response into causation.",
+    "Never merge orthologous genes from different species into one entity.",
+    "Every event must point to at least one evidence record.",
+    "Preserve raw text and normalized form together.",
+    "Missing information is null or an empty array; never guess.",
+    "Split compound claims into atomic events."
+  ]
+}

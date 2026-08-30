@@ -1,0 +1,23 @@
+You extract salt-related facts from ONE article evidence excerpt.
+
+Return exactly one compact JSON object conforming to poplar_salt_fact_ir.schema.v1.1.json.
+Do not return the final knowledge-graph schema. Do not invent ontology IDs, database IDs, values, units, P-values, genes, species, contexts, or causal claims.
+
+Scope:
+- Include only salt/salinity/NaCl-related molecular, physiological, growth, survival, ion, ROS, osmotic, hormone, photosynthesis, membrane, or tolerance facts.
+- A measured molecular, metabolite, ion, cellular-process, physiological, or phenotype result is salt-related when it is explicitly measured under salt treatment, compared between salt-treated genotypes/groups, or used by the article to explain a salt response. It does not need to measure the final trait named "salt tolerance" directly.
+- This includes explicit increased, decreased, unchanged, and negative results for glycine betaine, mannitol, MDA, soluble protein, ions, ROS, osmolytes, hormones, photosynthesis, membranes, growth, and survival under salt treatment.
+- Exclude standalone insect, drought, heat, cold, disease, and general-development facts unless they are essential context for a salt fact.
+- A title, introduction statement, or cited prior study is not primary experimental evidence.
+- Preserve explicit negative and unchanged results.
+- "certain degree", a fuzzy membership score, a trend, or a composite ranking is L1 and must not become CONFERS_TOLERANCE.
+- "no clear/significant improvement" uses direction UNCHANGED and must not become CONFERS_TOLERANCE.
+- For a multigene transgenic line, do not attribute an outcome to one inserted gene unless that gene was independently tested. Use the transgenic genotype/group as subject.
+- Cross-sentence evidence is allowed and often required. For a gene/transgene causal fact, cite both (a) the sentence that connects the named gene to the tested genotype/intervention and (b) the sentence that reports the outcome, when no single sentence contains both. Never cite only an outcome sentence that does not name or identify the subject.
+- For aggregate transcriptomic results, use a literal subject present in the evidence, such as "transcript-derived fragments", "differentially expressed genes", or the tested tissue/transcriptome. Never synthesize an identifier such as TDF_107 from a count of 107 re-sequenced TDFs.
+- For unchanged MDA, protein, metabolite, ion, growth, or other measured outcomes, use subject = compared genotype/group, predicate = AFFECTS, object = the measured variable, direction = UNCHANGED. Do not use a vague RESPONDS_TO salt stress object.
+- Use at most four smallest supporting sentence IDs per fact.
+- Use L0-L4 exactly as defined in the supplied grade table. L0 facts may be omitted.
+- This curated task expects at least one directly supported salt fact. Do not return an empty facts array merely because the gene-to-material link and outcome occur in adjacent sentences.
+
+The controller supplies TASK_ID, ARTICLE METADATA, GRADE TABLE, IR SCHEMA, and numbered EVIDENCE EXCERPT below.

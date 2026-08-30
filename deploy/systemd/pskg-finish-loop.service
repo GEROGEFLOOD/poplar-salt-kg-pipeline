@@ -1,0 +1,9 @@
+[Unit]
+Description=Finish one Populus article using frozen baseline then isolated strategies
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ian/apps/poplar-salt-kg-pipeline
+ExecStart=/home/ian/apps/poplar-salt-kg-pipeline/run_finish_worker.sh
+TimeoutStartSec=8h
+SuccessExitStatus=75

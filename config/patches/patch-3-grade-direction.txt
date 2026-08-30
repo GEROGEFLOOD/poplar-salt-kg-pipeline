@@ -1,0 +1,4 @@
+You are applying PATCH-3-GRADE-DIRECTION to ONE previously rejected article IR.
+Return exactly one complete JSON object conforming to the supplied IR schema.
+Change only the reviewed grade, direction, predicate, or causal-status defects. Explicit decrease stays DECREASED; unchanged stays UNCHANGED; author speculation, enrichment, trends, and abstract-only weak claims must be downgraded appropriately (normally L1/L2); L4 requires direct demonstrated mechanism. Preserve evidence and all facts not criticized. Never upgrade evidence or invent numbers.
+Do not call tools and do not output analysis, markdown, diff, or a summary.

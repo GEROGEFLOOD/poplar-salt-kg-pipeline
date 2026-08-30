@@ -1,0 +1,1089 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/poplar-salt/article_event.schema.json",
+  "title": "Poplar Salt-Tolerance Article Event Schema",
+  "description": "Fixed per-article structure for extraction into JSONL and downstream KG/world-model learning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "vocabulary_version",
+    "extraction_protocol_version",
+    "article",
+    "study_contexts",
+    "entities",
+    "perturbations",
+    "measurements",
+    "biological_events",
+    "evidence",
+    "quality_control"
+  ],
+  "$defs": {
+    "ontologyTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_text",
+        "normalized_label",
+        "ontology",
+        "ontology_id",
+        "mapping_status",
+        "mapping_confidence"
+      ],
+      "properties": {
+        "raw_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normalized_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ontology": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ontology_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mapping_status": {
+          "enum": [
+            "EXACT",
+            "BROAD",
+            "NARROW",
+            "RELATED",
+            "UNMAPPED",
+            "AMBIGUOUS"
+          ]
+        },
+        "mapping_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "organism": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_name",
+        "normalized_name",
+        "ncbi_taxon_id"
+      ],
+      "properties": {
+        "raw_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normalized_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ncbi_taxon_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "quantValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "value_text"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "vocabulary_version": {
+      "const": "1.0.0"
+    },
+    "extraction_protocol_version": {
+      "const": "1.0.0"
+    },
+    "article": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paper_id",
+        "doi",
+        "pmid",
+        "pmcid",
+        "title",
+        "journal",
+        "year",
+        "article_type",
+        "language",
+        "fulltext_source",
+        "species_focus"
+      ],
+      "properties": {
+        "paper_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pmid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pmcid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "journal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1800,
+          "maximum": 2100
+        },
+        "article_type": {
+          "enum": [
+            "RESEARCH_ARTICLE",
+            "REVIEW",
+            "META_ANALYSIS",
+            "METHOD",
+            "DATA_PAPER",
+            "OTHER"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "fulltext_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "species_focus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/organism"
+          }
+        }
+      }
+    },
+    "study_contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "context_id",
+          "organism",
+          "host_organism",
+          "genotype",
+          "cultivar",
+          "development_stage",
+          "tissues",
+          "stressors",
+          "environment",
+          "control_description"
+        ],
+        "properties": {
+          "context_id": {
+            "type": "string"
+          },
+          "organism": {
+            "$ref": "#/$defs/organism"
+          },
+          "host_organism": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/organism"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "genotype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cultivar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "development_stage": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ontologyTerm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tissues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ontologyTerm"
+            }
+          },
+          "stressors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stress",
+                "treatment",
+                "chemical",
+                "concentration",
+                "duration",
+                "application_description"
+              ],
+              "properties": {
+                "stress": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ontologyTerm"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "treatment": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ontologyTerm"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "chemical": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ontologyTerm"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "concentration": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/quantValue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "duration": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/quantValue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "application_description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "environment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "growth_system",
+              "facility",
+              "temperature",
+              "photoperiod",
+              "medium",
+              "other_conditions"
+            ],
+            "properties": {
+              "growth_system": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "facility": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "temperature": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "photoperiod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "medium": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "other_conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "control_description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "entity_type",
+          "raw_mentions",
+          "canonical_name",
+          "symbol",
+          "species_taxon_id",
+          "ontology_mapping",
+          "external_ids",
+          "aliases",
+          "normalization_confidence"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "string"
+          },
+          "entity_type": {
+            "enum": [
+              "GENE",
+              "TRANSCRIPT",
+              "PROTEIN",
+              "TRANSCRIPTION_FACTOR",
+              "MIRNA",
+              "LNCRNA",
+              "VARIANT",
+              "QTL",
+              "SEQUENCE_FEATURE",
+              "METABOLITE",
+              "ION",
+              "HORMONE",
+              "CHEMICAL",
+              "BIOLOGICAL_PROCESS",
+              "MOLECULAR_FUNCTION",
+              "CELLULAR_COMPONENT",
+              "PATHWAY",
+              "TRAIT",
+              "PHENOTYPE",
+              "PLANT_STRUCTURE",
+              "DEVELOPMENT_STAGE",
+              "STRESS",
+              "TREATMENT",
+              "ENVIRONMENT_FACTOR",
+              "ASSAY",
+              "GENOTYPE"
+            ]
+          },
+          "raw_mentions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "canonical_name": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "species_taxon_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ontology_mapping": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ontologyTerm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "external_ids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "normalization_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "perturbations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "perturbation_id",
+          "type",
+          "target_entity_ids",
+          "direction",
+          "technology",
+          "description",
+          "context_ids",
+          "evidence_ids"
+        ],
+        "properties": {
+          "perturbation_id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "NONE",
+              "SALT_TREATMENT",
+              "CHEMICAL_TREATMENT",
+              "HORMONE_TREATMENT",
+              "OVEREXPRESSION",
+              "KNOCKOUT",
+              "KNOCKDOWN",
+              "GENE_SILENCING",
+              "RNAI",
+              "CRISPR_KNOCKOUT",
+              "CRISPR_ACTIVATION",
+              "CRISPR_INTERFERENCE",
+              "MUTATION",
+              "COMPLEMENTATION",
+              "TRANSGENE",
+              "HETEROLOGOUS_EXPRESSION"
+            ]
+          },
+          "target_entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "direction": {
+            "enum": [
+              "GAIN_OF_FUNCTION",
+              "LOSS_OF_FUNCTION",
+              "INCREASE",
+              "DECREASE",
+              "EXPOSURE",
+              "UNKNOWN"
+            ]
+          },
+          "technology": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "context_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "measurement_id",
+          "target_entity_id",
+          "variable",
+          "value",
+          "unit",
+          "direction_vs_control",
+          "fold_change",
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value",
+          "sample_size",
+          "assay_type",
+          "context_id",
+          "evidence_ids"
+        ],
+        "properties": {
+          "measurement_id": {
+            "type": "string"
+          },
+          "target_entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "variable": {
+            "$ref": "#/$defs/ontologyTerm"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction_vs_control": {
+            "enum": [
+              "INCREASED",
+              "DECREASED",
+              "UNCHANGED",
+              "PRESENT",
+              "ABSENT",
+              "BIDIRECTIONAL",
+              "UNKNOWN"
+            ]
+          },
+          "fold_change": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "log2_fold_change": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p_value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "adjusted_p_value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "sample_size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "assay_type": {
+            "enum": [
+              "RNA_SEQ",
+              "QRT_PCR",
+              "MICROARRAY",
+              "PROTEOMICS",
+              "METABOLOMICS",
+              "WESTERN_BLOT",
+              "REPORTER_ASSAY",
+              "YEAST_ONE_HYBRID",
+              "YEAST_TWO_HYBRID",
+              "CHIP_QPCR",
+              "CHIP_SEQ",
+              "EMSA",
+              "CO_IP",
+              "PULL_DOWN",
+              "BIFC",
+              "LUCIFERASE",
+              "ION_QUANTIFICATION",
+              "ICP_MS",
+              "FLAME_PHOTOMETRY",
+              "ROS_ASSAY",
+              "ENZYME_ACTIVITY",
+              "PHOTOSYNTHESIS",
+              "SURVIVAL_ASSAY",
+              "BIOMASS",
+              "ROOT_PHENOTYPING",
+              "GWAS",
+              "QTL_MAPPING",
+              "OTHER"
+            ]
+          },
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "biological_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "event_type",
+          "subject_entity_id",
+          "predicate",
+          "object_entity_id",
+          "perturbation_ids",
+          "context_ids",
+          "causal_status",
+          "directness",
+          "outcome_direction",
+          "measurement_ids",
+          "evidence_ids",
+          "negated",
+          "event_confidence"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "event_type": {
+            "enum": [
+              "STRESS_RESPONSE",
+              "GENE_EXPRESSION",
+              "GENE_REGULATION",
+              "GENE_PHENOTYPE",
+              "GENE_TRAIT",
+              "GENE_ION_HOMEOSTASIS",
+              "GENE_METABOLITE",
+              "GENE_PROCESS",
+              "PROTEIN_INTERACTION",
+              "DNA_BINDING",
+              "LOCALIZATION",
+              "HORMONE_RESPONSE",
+              "PHYSIOLOGICAL_RESPONSE",
+              "METABOLIC_RESPONSE",
+              "GENETIC_ASSOCIATION",
+              "QTL_TRAIT",
+              "VARIANT_TRAIT",
+              "CROSS_SPECIES_FUNCTIONAL_EVIDENCE"
+            ]
+          },
+          "subject_entity_id": {
+            "type": "string"
+          },
+          "predicate": {
+            "enum": [
+              "REGULATES",
+              "NEGATIVE_REGULATES",
+              "POSITIVE_REGULATES",
+              "UPREGULATES_EXPRESSION",
+              "DOWNREGULATES_EXPRESSION",
+              "INCREASES",
+              "DECREASES",
+              "ASSOCIATED_WITH",
+              "RESPONDS_TO",
+              "CONFERS_TOLERANCE",
+              "REDUCES_TOLERANCE",
+              "INTERACTS_WITH",
+              "BINDS_TO",
+              "LOCALIZED_IN",
+              "PARTICIPATES_IN",
+              "ENCODES",
+              "ORTHOLOG_OF",
+              "HOMOLOG_OF",
+              "AFFECTS"
+            ]
+          },
+          "object_entity_id": {
+            "type": "string"
+          },
+          "perturbation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "context_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "causal_status": {
+            "enum": [
+              "OBSERVATIONAL",
+              "INTERVENTIONAL",
+              "MECHANISTIC",
+              "COMPUTATIONAL_INFERENCE",
+              "AUTHOR_INFERENCE",
+              "SECONDARY_REVIEW_EVIDENCE"
+            ]
+          },
+          "directness": {
+            "enum": [
+              "DIRECT",
+              "INDIRECT",
+              "UNRESOLVED"
+            ]
+          },
+          "outcome_direction": {
+            "enum": [
+              "INCREASED",
+              "DECREASED",
+              "UNCHANGED",
+              "PRESENT",
+              "ABSENT",
+              "BIDIRECTIONAL",
+              "UNKNOWN"
+            ]
+          },
+          "measurement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "negated": {
+            "type": "boolean"
+          },
+          "event_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "source_type",
+          "section",
+          "subsection",
+          "paragraph_id",
+          "sentence_id",
+          "evidence_text",
+          "figure_or_table",
+          "method",
+          "evidence_category",
+          "eco_term",
+          "evidence_strength",
+          "supports_event_ids",
+          "notes"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "source_type": {
+            "enum": [
+              "FULL_TEXT",
+              "ABSTRACT",
+              "FIGURE_CAPTION",
+              "TABLE",
+              "SUPPLEMENT",
+              "REVIEW_TEXT"
+            ]
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subsection": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paragraph_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sentence_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_text": {
+            "type": "string"
+          },
+          "figure_or_table": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_category": {
+            "enum": [
+              "GENETIC_PERTURBATION",
+              "EXPRESSION",
+              "PHYSIOLOGICAL",
+              "BIOCHEMICAL",
+              "PHYSICAL_INTERACTION",
+              "DNA_BINDING",
+              "LOCALIZATION",
+              "OMICS",
+              "GENETIC_ASSOCIATION",
+              "QTL_MAPPING",
+              "COMPUTATIONAL",
+              "AUTHOR_STATEMENT",
+              "SECONDARY_REVIEW"
+            ]
+          },
+          "eco_term": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ontologyTerm"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_strength": {
+            "enum": [
+              "VERY_HIGH",
+              "HIGH",
+              "MODERATE",
+              "LOW",
+              "UNRATED"
+            ]
+          },
+          "supports_event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "quality_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_primary_research",
+        "has_full_text",
+        "extraction_status",
+        "validation_passed",
+        "unmapped_terms",
+        "ambiguous_entities",
+        "missing_critical_fields",
+        "warnings",
+        "model_name",
+        "model_version",
+        "extraction_timestamp"
+      ],
+      "properties": {
+        "is_primary_research": {
+          "type": "boolean"
+        },
+        "has_full_text": {
+          "type": "boolean"
+        },
+        "extraction_status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "FAILED"
+          ]
+        },
+        "validation_passed": {
+          "type": "boolean"
+        },
+        "unmapped_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ambiguous_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_critical_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "model_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extraction_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

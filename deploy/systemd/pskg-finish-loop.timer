@@ -1,0 +1,11 @@
+[Unit]
+Description=Continue PSKG finish queue one article at a time
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+Persistent=true
+Unit=pskg-finish-loop.service
+
+[Install]
+WantedBy=timers.target

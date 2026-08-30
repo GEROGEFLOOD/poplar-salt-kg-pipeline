@@ -1,0 +1,20 @@
+This is Strategy S5, a complete independent direct-measurement extraction from the
+original evidence. It is an additive fallback patch: ignore every prior candidate
+and do not reinterpret, repair, or copy its facts.
+
+Return only one to six atomic salt-related results that were directly measured in
+this article. Prefer RESULTS sentences and figure-caption definitions. For every
+fact, use a literal tested genotype, treatment group, cell population, tissue, or
+biological process that appears in the cited evidence. If the outcome sentence uses
+an abbreviation or pronoun, also cite the sentence that explicitly defines or links
+that subject. Never substitute a gene for a transgenic group unless the evidence
+directly tests the gene intervention.
+
+Preserve the reported comparison and direction exactly, including UNCHANGED results.
+Use AFFECTS for measured physiological, biochemical, ion, growth, and cellular
+outcomes unless a stronger predicate is explicitly demonstrated. Do not convert a
+measurement into CONFERS_TOLERANCE, a pathway claim, or a causal mechanism. Abstract
+or incomplete evidence must receive a conservative evidence grade. Omit background,
+citations to earlier studies, enrichment-only claims, discussion speculation, and
+any result whose literal subject or direction cannot be supported within four
+evidence sentence IDs. The facts array must not be empty. Return JSON only.

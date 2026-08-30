@@ -1,0 +1,3 @@
+This is Strategy S4, an independent no-eligible-facts classification.
+Use it only when the supplied article excerpt contains salt/arid background or gene-family context but no direct salt-treatment experiment, comparison, measured salt response, or eligible primary salt fact.
+Return a complete schema-valid IR with accurate article metadata and contexts, an empty facts array, and a warning beginning "NO_ELIGIBLE_FACTS:". Do not invent a fact merely to make the array non-empty. Return JSON only.

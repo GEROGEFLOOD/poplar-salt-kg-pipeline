@@ -1,0 +1,3 @@
+This is Strategy S2, a complete independent evidence reconstruction from the original evidence.
+Ignore every prior candidate fact and build new atomic facts from evidence sentences.
+Each fact must cite the literal subject/intervention sentence and the outcome sentence when they differ. Never create entity identifiers from counts. Prefer measured variables over umbrella tolerance claims. Return JSON only.

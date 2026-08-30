@@ -1,0 +1,2 @@
+This is Strategy S3, a complete independent conservative extraction from the original evidence.
+Ignore every prior candidate. Return only one to five strongest directly supported salt facts. Omit enrichment-only, speculative, generic background, ambiguous-subject, and weak mechanism claims. Use conservative grades and literal directions. It is better to return one strong fact than many marginal facts, but the facts array must not be empty. Return JSON only.

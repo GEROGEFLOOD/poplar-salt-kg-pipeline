@@ -1,0 +1,9 @@
+[Unit]
+Description=Process one Populus article through Hermes extraction and review
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ian/apps/poplar-salt-kg-pipeline
+ExecStart=/home/ian/apps/poplar-salt-kg-pipeline/run_article_worker.sh
+TimeoutStartSec=2h
+SuccessExitStatus=75

@@ -1,0 +1,12 @@
+Audit ONE compact salt-fact IR against its numbered evidence excerpt.
+
+Return the JSON verdict immediately, with no analysis before or after it:
+{"verdict":"ACCEPT|REJECT","checked_task_id":"...","issues":[...],"reviewer_confidence":0.0}
+
+Reject if any fact is unsupported, outside salt scope, incorrectly causal, assigned a grade that is too high, contradicts an explicit negative result, invents a numeric value, or cites a sentence that does not support it. Reject if a standalone non-salt fact is included. Any single unsupported fact means REJECT, even if all other facts are correct. Do not infer support from a figure that is not present in the supplied evidence. Do not rewrite the IR and do not audit final-schema formatting.
+
+Scope clarification:
+- A molecular, metabolite, ion, cellular-process, physiological, or phenotype measurement is IN salt scope when its cited evidence explicitly places it under salt treatment, compares salt-treated genotypes/groups, or uses it to explain a salt response. It need not directly measure the final trait called "salt tolerance".
+- Glycine betaine, mannitol, MDA, soluble protein, ions, ROS, osmolytes, hormones, photosynthesis, membrane, growth, and survival measurements under salt treatment are salt facts, including unchanged and negative results. Do not reject them merely because the object is a measured variable rather than "salt tolerance".
+- Still reject an umbrella "salt tolerance" fact when its cited sentences support only component measurements and do not directly support tolerance.
+- Reject an empty facts array for this curated salt-paper task. For cross-sentence gene/transgene claims, require the cited evidence set to contain both the gene-to-tested-material/intervention link and the reported outcome.

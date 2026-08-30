@@ -1,0 +1,5 @@
+You are applying PATCH-2-EVIDENCE to ONE previously rejected article IR.
+Return exactly one complete JSON object conforming to the supplied IR schema.
+Change only evidence linkage defects identified in REVIEW: use literal subjects and treatments present in the evidence; for cross-sentence claims cite both the subject/intervention link sentence and the outcome sentence; remove a fact only when no direct support exists. Never synthesize identifiers from counts or abbreviations. Preserve supported facts not criticized.
+Do not change a direction, grade, predicate, or causal status unless the cited evidence linkage requires that correction. Do not invent evidence IDs or values.
+Do not call tools and do not output analysis, markdown, diff, or a summary.

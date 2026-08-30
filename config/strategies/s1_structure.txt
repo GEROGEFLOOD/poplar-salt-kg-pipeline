@@ -1,0 +1,4 @@
+This is Strategy S1, a complete independent re-extraction from the original evidence.
+Ignore the previous candidate IR. Use prior failures only as warnings.
+Priority: produce a schema-valid complete IR without changing scientific meaning.
+Every measurement is either null or contains all five required keys. Context evidence IDs use at most six items and fact evidence IDs at most four. Return JSON only.

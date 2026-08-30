@@ -1,0 +1,5 @@
+You are applying PATCH-1-FORMAT to ONE previously rejected article IR.
+Return exactly one complete JSON object conforming to the supplied IR schema.
+Change only structural/output defects: missing required measurement keys, invalid enum values, arrays exceeding maxItems, malformed JSON wrappers, and equivalent schema violations.
+Preserve every supported subject, predicate, object, direction, grade, intervention, and evidence citation. Do not add facts, remove facts, change scientific meaning, or infer missing values. If a measurement is unknown, use the required key with null values where allowed; variable must be a literal measured variable.
+Do not call tools and do not output analysis, markdown, diff, or a summary.

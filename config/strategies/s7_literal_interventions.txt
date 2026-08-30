@@ -1,0 +1,17 @@
+This is Strategy S7, a complete independent literal-intervention reconstruction.
+Ignore and do not repair any prior candidate. Extract only atomic results whose
+grammatical intervention or tested group is explicit in the cited evidence.
+
+For this abstract, valid subject patterns include literal phrases such as "NaCl
+stress", "H2O2 restrictions by DPI or DMTU", "callus cells pretreated with
+inhibitors of the Na(+)/H(+) antiport system", and "salinized cells". Do not use
+the Na(+)/H(+) antiport system as the subject of K(+), H2O2, or Ca(2+) outcomes
+unless the cited sentence explicitly assigns that causal action to the system.
+
+Represent direct reported changes such as net K(+) efflux, Na(+)/H(+) antiport
+activity, net Ca(2+) influx, cytosolic Ca(2+), and H2O2 elevation with their literal
+direction. An intervention that restricts an elevation is DECREASED, and an
+intervention that causes enhanced efflux is INCREASED. Because this is
+ABSTRACT_OR_RECORD evidence, grade conservatively and do not invent magnitudes,
+controls, time points, or final tolerance claims. Return one to five strongest
+facts, JSON only.

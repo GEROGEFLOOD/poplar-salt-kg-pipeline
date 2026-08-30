@@ -1,0 +1,11 @@
+[Unit]
+Description=Continue PSKG wave 01 one article at a time
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+Persistent=true
+Unit=pskg-wave01-loop.service
+
+[Install]
+WantedBy=timers.target

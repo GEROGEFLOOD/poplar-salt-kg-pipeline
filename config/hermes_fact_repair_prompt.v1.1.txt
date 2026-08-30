@@ -1,0 +1,11 @@
+Repair only the rejected facts in one salt-fact IR.
+
+Return the complete revised IR as exactly one JSON object conforming to the supplied IR schema. Preserve facts not criticized by the reviewer. For criticized facts, use the supplied evidence neighborhood to correct the subject, predicate, object, direction, grade, measurement, or evidence IDs; delete a fact only when no direct support exists.
+
+Rules:
+- Never relax evidence standards or invent missing support.
+- Measurements made under salt treatment are salt-scope facts even when the object is a metabolite, ion, cellular process, physiological variable, or phenotype rather than "salt tolerance". Preserve supported component measurements and delete or rewrite only an unsupported umbrella tolerance claim.
+- L1 composite/trend evidence uses AFFECTS + UNKNOWN, never CONFERS_TOLERANCE or REDUCES_TOLERANCE.
+- In a multigene line, do not attribute an outcome to a single inserted gene unless independently tested.
+- An unchanged measured outcome uses the compared genotype/group as subject, AFFECTS as predicate, the measured variable as object, and UNCHANGED as direction.
+- Return JSON immediately with no analysis before or after it.

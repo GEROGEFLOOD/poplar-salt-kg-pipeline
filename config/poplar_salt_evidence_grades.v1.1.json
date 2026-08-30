@@ -1,0 +1,16 @@
+{
+  "version": "1.1.0",
+  "grades": {
+    "L0": "Unsupported, contradicted, irrelevant, or unusable; compiler excludes the fact.",
+    "L1": "Weak trend, author inference, composite score, or abstract-only statement without direct quantitative support.",
+    "L2": "Direct significant phenotype, physiology, expression, metabolite, or ion result in the stated context.",
+    "L3": "Targeted genetic or chemical intervention with direct salt-related outcome evidence.",
+    "L4": "L3 plus directly demonstrated mechanism such as binding, interaction, transport, or verified pathway step."
+  },
+  "salt_tolerance_interpretation": {
+    "NO_IMPROVEMENT": {"direction": "UNCHANGED", "max_grade": "L2", "rule": "Explicit no clear/significant improvement must never become CONFERS_TOLERANCE."},
+    "WEAK_OR_COMPOSITE": {"direction": "UNKNOWN", "max_grade": "L1", "rule": "Certain degree, trend, membership score, or composite ranking without decisive phenotype."},
+    "DIRECT_IMPROVEMENT": {"direction": "INCREASED", "max_grade": "L3", "rule": "Requires a direct salt-related phenotype or physiological outcome."},
+    "MECHANISTIC": {"direction": "INCREASED", "max_grade": "L4", "rule": "Requires direct intervention and direct mechanistic evidence."}
+  }
+}
